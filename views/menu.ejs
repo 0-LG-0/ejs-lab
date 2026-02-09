@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu</title>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+  <h1>Full Menu</h1>
+  
+  <% const menus = RESTAURANT.menu %>
+  <% const mains = [] %>
+  <% const sides = [] %>
+  <% const desserts = [] %>
+
+    <% menus.forEach(menuItm => { %>
+
+        <% if (menuItm.category === 'mains') { %>
+            <% mains.push(menuItm) %>
+        <% } %>
+        <% if (menuItm.category === 'desserts') { %>
+            <% desserts.push(menuItm)  %>
+        <% } %>
+        <% if (menuItm.category === 'sides') { %> 
+            <% sides.push(menuItm)  %>
+        <% } %>
+        <% }) %>
+        <ul>
+        <h2>Mains</h2>
+            <% for (let main of mains) { %>
+            <li>
+                <strong><%= main.name %></strong><br>
+                <%= `Price: $${main.price}` %><br>
+                <%= `Rating: ${main.rating}` %><br>
+                <!--`Category: ${main.category}`<br>-->
+                <%= main.details %><br>
+            </li><br>
+        <% } %>
+        <h2>Sides</h2>
+            <% sides.forEach(side => { %>
+            <li>
+                <strong><%= side.name %></strong><br>
+                <%= `Price: $${side.price}` %><br>
+                <%= `Rating: ${side.rating}` %><br>
+                <!--`Category: ${side.category}`<br>-->
+                <%= side.details %><br>
+            </li>
+        <% }) %>
+        <h2>Desserts</h2>
+            <% desserts.forEach(dessert => { %>
+            <li>
+                <strong><%= dessert.name %></strong><br>
+                <%= `Price: $${dessert.price}` %><br>
+                <%= `Rating: ${dessert.rating}` %><br>
+                <!--`Category: ${dessert.category}`<br>-->
+                <%= dessert.details %><br>
+            </li><br>
+        <% }) %>
+        </ul>
+        
+</body>
+</html>
