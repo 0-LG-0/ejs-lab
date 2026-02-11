@@ -61,4 +61,11 @@ app.get('/menu', (req, res) => {
     res.render('menu.ejs', { RESTAURANT})
 })
 
+app.get('/menu/:category', (req, res) => {
+  const menus = RESTAURANT.menu
+  const qCategory = req.params.category
+  const menuItems = menus.filter((item) => item.category === qCategory)
+  res.render('category.ejs', { menuItems })
+})
+
 app.listen(3000);
