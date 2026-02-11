@@ -50,8 +50,13 @@ const RESTAURANT = {
   ]
 }
 
+const star = "⭐"
 
-
+RESTAURANT.menu.forEach(item => {
+if (item.rating === 5) {
+item.name = `${item.name} ${star}`
+}
+})
 
 app.get('/', (req, res) => {
   res.render('home.ejs', { RESTAURANT })
